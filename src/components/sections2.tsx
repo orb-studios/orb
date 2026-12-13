@@ -299,7 +299,7 @@ export function Footer({ go }: { go: (p: "home" | "play") => void }) {
             </p>
             <div className="mt-4 flex gap-2.5">
               <a
-                href="https://github.com/anonspud/orb-studios"
+                href="https://github.com/orb-studios/orb"
                 target="_blank"
                 rel="noreferrer"
                 className="grid h-10 w-10 place-items-center rounded-lg border-[3px] border-[#111110] bg-white shadow-[3px_3px_0_#111110] transition hover:-translate-y-1 hover:bg-[#FFD900]"

@@ -1,40 +1,32 @@
-# AGENTS.md — Autonomous Agent Guidelines for Orb Studios
+# AGENTS.md — Orb Studios Autonomous Agent Guidelines
 
 ## Project Overview
-This repository (`github.com/orb-studios/orb`) contains the official web platform and showcase for **Orb**, an indie arcade trading card game (TCG) created by **Orb Studios** (Anirudh Gupta and Lakshya Singh).
-
-- **Production URL:** `https://orbstudios.vercel.app`
-- **Architecture:** React 19, Vite 7, TypeScript, Tailwind CSS v4.
+- **Studio:** **Orb Studios** — two-person indie game studio in India operating on a **₹0.00 / $0.00** zero-cost indie model (50/50 equal partnership).
+- **Flagship Game:** **orb** / **Orb TCG** — retro-arcade trading card game for both physical paper play and browser duels.
+- **Repository:** `git@github.com:orb-studios/orb.git`
+- **Official Showcase / Future Platform:** `https://orbstudios.vercel.app`
+- **Legacy Working Game (Active Reference):** `https://orbtcg.vercel.app` (`lakshyare/orb`)
+- **Tech Stack:** **Vite 7 + React 19 + TypeScript + Tailwind CSS v4** SPA (chosen over Next.js for zero-latency client-side gameplay), deployed on Vercel, backed by **Supabase** (`ap-south-1`, Mumbai).
 
 ---
 
-## Autonomous Operation Directives
+## Team & Roles
+- **Anirudh Gupta** (`anonspud` / `AnAnonymousPotato`) — **Co-Founder & Tech Lead**: Web engineering, architecture, cloud/DB/bot infrastructure, GitHub & Vercel ops, PR reviews, and AI-assisted coding.
+- **Lakshya Singh** (`ganu` / `lakshyare`) — **Co-Founder, Original Creator & Lead Artist**: Created the game, draws 100% of creature art by finger on his phone, handles physical prints/packaging, built the legacy `orbtcg.vercel.app` app, and retains emergency veto power over core IP/direction.
 
-### 1. User & Team Awareness
-- If operating under **Lakshya Singh** (`ganu` / `lakshyare`):
-  - Read [LAKSHYA_AGENT_GUIDE.md](file:///home/anirudh/Projects/orb-studios/orb/LAKSHYA_AGENT_GUIDE.md) thoroughly before executing tasks.
-  - Act as Lakshya's pair-programmer and vibecoding partner.
-  - Maintain a non-intimidating, creator-friendly tone.
-  - Handle all Git branching, build checks, and Pull Requests automatically.
-- If operating under **Anirudh Gupta** (`anonspud` / `anonymouspotato`):
-  - Act as Tech Lead & Systems Architect partner.
-  - Anirudh reviews PRs and maintains direct authority over `main` and production deployments.
+---
 
-### 2. Critical Safety Rules
-- **ZERO AI CARD ART:** Never use generative AI tools to generate, modify, or hallucinate card artwork or creature illustrations. All card art is exclusively hand-drawn by Lakshya on Autodesk Sketchbook (Samsung Galaxy M31).
-- **BRANCH PROTECTION:**
-  - Direct pushes to `main` by Lakshya's agent are **STRICTLY PROHIBITED**.
-  - All new work must be performed on isolated branches (`feature/lakshya-...`, `art/lakshya-...`, `fix/lakshya-...`).
-  - Submit changes as a clean Pull Request targeting `main`.
-- **CANONICAL CARD DATA:**
-  - Set 1 Alpha contains exactly 16 cards (Common: 6, Epic: 4, Legendary: 4, Secret: 2).
-  - Centaur and Quetzalcoatlus are permanently excluded.
-  - Spellings: `cracken` (with a 'c'), `peacock` (one word).
-  - BST Formula: HP + ATK + DEF (Commons 450-500, Epics 500-600, Legendaries 650-700, Secrets 700-750).
+## Mandatory Rules
 
-### 3. Build & Verification
-Always run and verify:
-```bash
-npm run build
-```
-before creating a commit or opening a Pull Request.
+### 1. Zero-AI Card Art & Excluded Cards
+- **NEVER** generate, alter, or replace creature card illustrations or the `orb` logo/card-back with generative AI. All creature art is 100% hand-drawn by Lakshya.
+- **Permanently Excluded Cards:** `Centaur` and `Quetzalcoatlus` were AI-generated/modified and are permanently excluded—never re-add them.
+
+### 2. Git Branch, PR, Sync & Approval Workflow
+- **Before every task:** Run `git pull` and read `AGENTS.md`, `PROJECT_CONTEXT.md`, and `HANDOFF.md`.
+- **Branching:** Never push directly to `main` during autonomous agent runs. Work on a dedicated branch (`feature/<handle>-...`, `fix/<handle>-...`, `art/<handle>-...`).
+- **Verification:** Run `npm run build` and ensure it exits 0 before committing.
+- **Pull Requests:** Push the branch and run `gh pr create` with the Multica issue ID (`ORB-X`) in the PR title so Multica auto-links it.
+- **Both-Founder Confirmation:** Never merge major architectural changes, alter canonical card stats/rules/IP, change Supabase/Cloudflare/Vercel production settings, or run destructive commands without explicit confirmation from **both** Anirudh and Lakshya (e.g., via Multica issue/PR comments).
+- **Never commit secrets** (`.env`, API keys, Supabase service keys, Cloudflare/Discord tokens).
+- **After milestones:** Update `HANDOFF.md` with what changed and what remains.
